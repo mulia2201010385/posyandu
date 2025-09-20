@@ -1,4 +1,14 @@
 <?php
+/* 
+Generate Surat dari Tabel Surat dalam bentuk PDF menggunakan DOMPDF di Laravel dengan Filament.
+1. Install the DOMPDF package via Composer:
+   composer require barryvdh/laravel-dompdf
+2. Create a controller to handle PDF generation:
+   php artisan make:controller SuratPdfController
+3. In the SuratPdfController, implement the logic to fetch the surat data and generate the PDF.
+4. Create a Blade view for the PDF layout.
+5. Add a route to access the PDF generation functionality. 
+*/
 
 namespace App\Filament\Resources;
 
@@ -12,6 +22,8 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Tables\Actions\Action;
+use Illuminate\Support\Facades\URL;
 
 class SuratResource extends Resource
 {
@@ -78,6 +90,11 @@ class SuratResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
+                Action::make('generate_pdf')
+                    ->label('Generate PDF')
+                    ->icon('heroicon-o-document')
+                    ->url(fn ($record) => route('surat.pdf', $record->id))
+                    ->openUrlInNewTab(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
