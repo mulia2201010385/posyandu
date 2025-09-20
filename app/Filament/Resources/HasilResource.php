@@ -47,9 +47,9 @@ class HasilResource extends Resource
                     ->label('Nama Remaja')
                     ->disabled(),
                 
-                Forms\Components\TextInput::make('id_remaja')
-                    ->label('Id Remaja')
-                    ->disabled(),
+                // Forms\Components\TextInput::make('id_remaja')
+                //     ->label('Id Remaja')
+                //     ->disabled(),
                 Forms\Components\DatePicker::make('tgl_posyandu')
                 ->label('Tanggal Posyandu')
                     ->required(),
