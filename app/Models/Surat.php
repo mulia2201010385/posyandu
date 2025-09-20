@@ -21,6 +21,7 @@ class Surat extends Model
     'nama_pihak2',
     'banjar',
     'tgl',
+    'waktu',
     'jam',
     'petugas',
     'keterangan',
