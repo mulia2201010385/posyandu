@@ -77,22 +77,22 @@ class RemajaHasilResource extends Resource
                 Tables\Actions\ViewAction::make(),
             ])
             ->headerActions([
-            Action::make('Export PDF')
-                ->label('Export PDF')
-                ->icon('heroicon-o-document')
-                ->action(function () {
-                    $remaja = Remaja::with('hasils')->get();
+                Action::make('Export PDF')
+                    ->label('Export PDF')
+                    ->icon('heroicon-o-document')
+                    ->action(function (Tables\Table $table) {
+                        $remaja = $table->getFilteredTableQuery()->with('hasils')->get();
 
-                    $pdf = Pdf::loadView('exports.remaja-hasil', [
-                        'remaja' => $remaja,
-                    ]);
+                        $pdf = Pdf::loadView('exports.remaja-hasil', [
+                            'remaja' => $remaja,
+                        ]);
 
-                    return response()->streamDownload(
-                        fn () => print($pdf->output()),
-                        'remaja-hasil.pdf'
-                    );
-                }),
-        ]);
+                        return response()->streamDownload(
+                            fn () => print($pdf->output()),
+                            'remaja-hasil.pdf'
+                        );
+                    }),
+            ]);
     }
 
     public static function getRelations(): array
