@@ -32,12 +32,11 @@ class SuratResource extends Resource
                 Forms\Components\TextInput::make('banjar')
                     ->required()
                     ->maxLength(255),
-                Forms\Components\TextInput::make('tgl')
+                Forms\Components\DatePicker::make('tgl')
+                    ->required(),
+                Forms\Components\TimePicker::make('waktu')
                     ->required()
-                    ->maxLength(255),
-                Forms\Components\TextInput::make('waktu')
-                    ->required()
-                    ->maxLength(255),
+                    ->seconds(false),
                 Forms\Components\TextInput::make('petugas')
                     ->required()
                     ->maxLength(255),
