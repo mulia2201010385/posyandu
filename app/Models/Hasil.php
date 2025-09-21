@@ -9,6 +9,7 @@ class Hasil extends Model
     protected $table = 'hasils';
     protected $fillable = [
         'id_remaja', 
+        'banjar', 
         'nik', 
         'nama_remaja', 
         'tgl_posyandu',

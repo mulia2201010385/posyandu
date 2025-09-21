@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('hasils', function (Blueprint $table) {
             $table->id();
             $table->foreignId('id_remaja')->constrained('remajas')->onDelete('cascade');
+            $table->string('banjar');
             $table->string('nik');
             $table->string('nama');
             $table->string('tgl_posyandu');

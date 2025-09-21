@@ -37,6 +37,7 @@ class HasilResource extends Resource
                         if ($remaja) {
                             $set('id_remaja', $remaja->id);
                             $set('nama_remaja', $remaja->nama);
+                            $set('banjar', $remaja->banjar);
                         }
                     })
                     ->required(),
@@ -48,6 +49,12 @@ class HasilResource extends Resource
 
                 Forms\Components\TextInput::make('nama_remaja')
                     ->label('Nama Remaja')
+                    ->required()
+                    ->disabled()
+                    ->dehydrated(true),
+                
+                Forms\Components\TextInput::make('banjar')
+                    ->label('Banjar')
                     ->required()
                     ->disabled()
                     ->dehydrated(true),
@@ -83,6 +90,8 @@ class HasilResource extends Resource
                 Tables\Columns\TextColumn::make('id_remaja')
                     ->numeric()
                     ->searchable(),
+                Tables\Columns\TextColumn::make('banjar')
+                    ->searchable(),
                 Tables\Columns\TextColumn::make('tgl_posyandu')
                 ->label('Tanggal Posyandu')
                     ->searchable(),
@@ -115,15 +124,50 @@ class HasilResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
-            ])
-            ->actions([
-                Tables\Actions\EditAction::make(),
+                Tables\Filters\Filter::make('tgl_posyandu')
+                    ->form([
+                        Forms\Components\DatePicker::make('tgl_posyandu'),
+                    ])
+                    ->query(function (Builder $query, array $data) {
+                        if ($data['tgl_posyandu']) {
+                            $query->whereDate('tgl_posyandu', $data['tgl_posyandu']);
+                        }
+                    }),
+
+                Tables\Filters\SelectFilter::make('banjar')
+                    ->label('Banjar')
+                    ->options(
+                        \App\Models\Banjar::query()
+                            ->pluck('nama_banjar', 'nama_banjar')
+                            ->toArray()
+                    )
+                    ->query(function (Builder $query, array $data) {
+                        if ($data['value']) {
+                            $query->where('banjar', $data['value']);
+                        }
+                    }),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
+            ])
+            ->headerActions([
+                 Action::make('exportPdf')
+                    ->label('Export PDF')
+                    ->icon('heroicon-o-document-arrow-down')
+                    ->action(function ($livewire) {
+                        // Ambil data dari query tabel (ikut filter & search aktif)
+                        $records = $livewire->getFilteredTableQuery()->get();
+
+                        // Render PDF dari view
+                        $pdf = Pdf::loadView('exports.hasil-posyandu', ['records' => $records]);
+
+                        // Download file
+                        return response()->streamDownload(function () use ($pdf) {
+                            echo $pdf->output();
+                        }, 'hasil-posyandu-.pdf');
+                    }),
             ]);
     }
 
