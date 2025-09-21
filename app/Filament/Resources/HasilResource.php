@@ -27,29 +27,31 @@ class HasilResource extends Resource
     {
         return $form
             ->schema([
-                
-                Forms\Components\Select::make('id_remaja')
+                Forms\Components\Select::make('nik')
                     ->label('NIK')
-                    ->relationship(
-                        name: 'remaja',
-                        titleAttribute: 'nik'
-                    )
+                    ->options(Remaja::pluck('nik', 'nik')) // key & value nik
                     ->searchable()
                     ->reactive()
                     ->afterStateUpdated(function ($state, callable $set) {
-                        $remaja = \App\Models\Remaja::find($state);
+                        $remaja = Remaja::where('nik', $state)->first();
                         if ($remaja) {
+                            $set('id_remaja', $remaja->id);
                             $set('nama_remaja', $remaja->nama);
                         }
                     })
                     ->required(),
+
+                Forms\Components\TextInput::make('id_remaja')
+                    ->required()
+                    ->disabled()
+                    ->dehydrated(true),
+
                 Forms\Components\TextInput::make('nama_remaja')
                     ->label('Nama Remaja')
-                    ->disabled(),
-                
-                // Forms\Components\TextInput::make('id_remaja')
-                //     ->label('Id Remaja')
-                //     ->disabled(),
+                    ->required()
+                    ->disabled()
+                    ->dehydrated(true),
+
                 Forms\Components\DatePicker::make('tgl_posyandu')
                 ->label('Tanggal Posyandu')
                     ->required(),
@@ -83,6 +85,10 @@ class HasilResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('tgl_posyandu')
                 ->label('Tanggal Posyandu')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('nik')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('nama_remaja')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('bb')
                     ->numeric()
