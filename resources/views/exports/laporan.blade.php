@@ -20,20 +20,12 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($laporans as $r)
+           @foreach($remaja as $r)
                 <tr>
-                    <td>{{ $r->banjar }}</td>
-                    <td>{{ $r->keterangan }}</td>
-                    <td>{{ $r->tgl }}</td>
-                    <td>
-
-                     @if($r->image)
-                        <img style="height:300px; max-width:300px;" src="{{ public_path('storage/' . $r->image) }}" alt="Foto">
-                    @else
-                        -
-                    @endif
-                        
-                    </td>
+                    <td>{{ $r->nama }}</td>
+                    <td>{{ $r->hasils->first()->tgl_posyandu ?? '-' }}</td>
+                    <td>{{ $r->hasils->first()->bb ?? '-' }}</td>
+                    <!-- dst -->
                 </tr>
             @endforeach
         </tbody>

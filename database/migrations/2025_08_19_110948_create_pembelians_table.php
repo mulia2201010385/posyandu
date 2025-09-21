@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('pembelians', function (Blueprint $table) {
             $table->id();
             $table->string('banjar');
-            $table->time('waktu_posyandu');
+            $table->string('waktu_posyandu');
             $table->string('nama_barang');
             $table->string('qty');
             $table->string('satuan');
