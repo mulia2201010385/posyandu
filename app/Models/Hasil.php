@@ -9,6 +9,8 @@ class Hasil extends Model
     protected $table = 'hasils';
     protected $fillable = [
         'id_remaja', 
+        'nik', 
+        'nama', 
         'tgl_posyandu',
         'bb', 
         'tb', 
@@ -17,8 +19,17 @@ class Hasil extends Model
         'lp', 
         'imt',
     ];
+
     public function remaja()
     {
         return $this->belongsTo(Remaja::class, 'id_remaja');
+    }
+
+    public function hasilBulan($bulan)
+    {
+        return $this->hasOne(Hasil::class, 'id_remaja')
+            ->whereMonth('tgl_posyandu', $bulan->month)
+            ->whereYear('tgl_posyandu', $bulan->year)
+            ->latest('tgl_posyandu');
     }
 }

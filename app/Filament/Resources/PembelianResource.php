@@ -12,6 +12,9 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Pxlrbt\FilamentExcel\Actions\ExportAction;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Filament\Tables\Actions\Action;
 
 class PembelianResource extends Resource
 {
@@ -95,15 +98,49 @@ class PembelianResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+               Tables\Filters\Filter::make('waktu_posyandu')
+                    ->form([
+                        Forms\Components\DatePicker::make('waktu_posyandu'),
+                    ])
+                    ->query(function (Builder $query, array $data) {
+                        if ($data['waktu_posyandu']) {
+                            $query->whereDate('waktu_posyandu', $data['waktu_posyandu']);
+                        }
+                    }),
+
+                Tables\Filters\SelectFilter::make('banjar')
+                    ->label('Banjar')
+                    ->options(
+                        \App\Models\Banjar::query()
+                            ->pluck('nama_banjar', 'nama_banjar')
+                            ->toArray()
+                    )
+                    ->query(function (Builder $query, array $data) {
+                        if ($data['value']) {
+                            $query->where('banjar', $data['value']);
+                        }
+                    }),
             ])
+
             ->actions([
                 Tables\Actions\EditAction::make(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
+            ->headerActions([
+                 Action::make('exportPdf')
+                    ->label('Export PDF')
+                    ->icon('heroicon-o-document-arrow-down')
+                    ->action(function ($livewire) {
+                        // Ambil data dari query tabel (ikut filter & search aktif)
+                        $records = $livewire->getFilteredTableQuery()->get();
+
+                        // Render PDF dari view
+                        $pdf = Pdf::loadView('exports.pembelians', ['records' => $records]);
+
+                        // Download file
+                        return response()->streamDownload(function () use ($pdf) {
+                            echo $pdf->output();
+                        }, 'pembelian-pmt.pdf');
+                    }),
             ]);
     }
 

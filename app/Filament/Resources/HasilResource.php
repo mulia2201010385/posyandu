@@ -80,7 +80,7 @@ class HasilResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('id_remaja')
                     ->numeric()
-                    ->sortable(),
+                    ->searchable(),
                 Tables\Columns\TextColumn::make('tgl_posyandu')
                 ->label('Tanggal Posyandu')
                     ->searchable(),
@@ -118,24 +118,7 @@ class HasilResource extends Resource
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
-            ])
-            ->headerActions([
-            Action::make('Export PDF')
-                ->label('Export PDF')
-                ->icon('heroicon-o-document')
-                ->action(function () {
-                    $hasils = Hasil::with('remaja')->get();
-
-                    $pdf = Pdf::loadView('exports.hasil-pdf', [
-                        'hasils' => $hasils,
-                    ]);
-
-                    return response()->streamDownload(
-                        fn () => print($pdf->output()),
-                        'hasil-posyandu.pdf'
-                    );
-                }),
-        ]);
+            ]);
     }
 
     public static function getRelations(): array
