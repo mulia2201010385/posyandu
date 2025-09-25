@@ -36,10 +36,10 @@ class HasilResource extends Resource
     // }
 
     // Middleware untuk akses hanya oleh role 1 dan 3
-    public static function canAccess(): bool
-    {
-        return auth()->check() && in_array(auth()->user()->role, [1, 3]);
-    }
+    // public static function canAccess(): bool
+    // {
+    //     return auth()->check() && in_array(auth()->user()->role, [1, 3]);
+    // }
 
     public static function form(Form $form): Form
     {
