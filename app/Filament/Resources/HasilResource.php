@@ -41,6 +41,20 @@ class HasilResource extends Resource
     //     return auth()->check() && in_array(auth()->user()->role, [1, 3]);
     // }
 
+
+    // Sembunyikan menu untuk role 2
+     public static function getNavigationItems(): array
+    {
+        // Kalau login role = 2, jangan tampilkan menu
+         if (auth()->check() && in_array(auth()->user()->role, [1, 3])) {
+            return parent::getNavigationItems();
+        }
+
+        // Selain role 1 & 3, menu disembunyikan
+        return [];
+
+    }
+
     public static function form(Form $form): Form
     {
         return $form
