@@ -5,6 +5,7 @@ namespace App\Filament\Resources\HasilResource\Pages;
 use App\Filament\Resources\HasilResource;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
+use Filament\Notifications\Notification;
 
 class ListHasils extends ListRecords
 {
@@ -16,4 +17,7 @@ class ListHasils extends ListRecords
             Actions\CreateAction::make(),
         ];
     }
+
+    
+
 }

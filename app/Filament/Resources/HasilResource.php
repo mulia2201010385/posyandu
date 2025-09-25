@@ -23,6 +23,24 @@ class HasilResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    // Middleware untuk pelarangan role 2 untuk akses
+    // public static function canAccess(): bool
+    // {
+    //     return auth()->user()->role !== 2;
+    // }
+
+    // Middleware hanya role 2 boleh akses
+    // public static function canAccess(): bool
+    // {
+    //     return auth()->user()->role === 2;
+    // }
+
+    // Middleware untuk akses hanya oleh role 1 dan 3
+    public static function canAccess(): bool
+    {
+        return auth()->check() && in_array(auth()->user()->role, [1, 3]);
+    }
+
     public static function form(Form $form): Form
     {
         return $form
