@@ -12,6 +12,13 @@ use App\Models\Surat;
 
 class JadwalOverview extends BaseWidget
 {
+    // Middleware untuk terlihat hanya oleh role 1 dan 3
+    public static function canView(): bool
+    {
+        return auth()->check() && in_array(auth()->user()->role, [1, 3]);
+    }
+
+
     protected int | string | array $columnSpan = 'full';
     public function table(Table $table): Table
     {
