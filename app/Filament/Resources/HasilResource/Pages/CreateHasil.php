@@ -9,4 +9,9 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateHasil extends CreateRecord
 {
     protected static string $resource = HasilResource::class;
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }
