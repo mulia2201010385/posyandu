@@ -13,13 +13,15 @@ return new class extends Migration
     {
         Schema::create('surats', function (Blueprint $table) {
             $table->id();
-            $table->string('nomor');
-            $table->string('nama_pihak2');
-            $table->string('banjar');
-            $table->string('tgl');
-            $table->string('waktu');
-            $table->string('petugas');
-            $table->string('keterangan');
+            // $table->string('nomor_surat')->nullable();
+            // $table->string('tahun_surat')->nullable();
+            // $table->string('kasi')->nullable();
+            // $table->string('nama_pihak2')->nullable();
+            $table->string('banjar')->nullable();
+            $table->string('tgl')->nullable();
+            $table->string('waktu')->nullable();
+            $table->string('petugas')->nullable();
+            $table->string('keterangan')->nullable();
             $table->timestamps();
         });
     }

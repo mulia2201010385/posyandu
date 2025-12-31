@@ -22,6 +22,18 @@ class TransactionResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    // Sembunyikan menu untuk role 1
+     public static function getNavigationItems(): array
+    {
+        // Kalau login role = 1, jangan tampilkan menu (returnnya kosong)
+         if (auth()->user()->role == 2) {
+            return [];
+        }
+
+        // Selain role 1, menu ditampilkan
+        return parent::getNavigationItems();
+    }
+
     public static function form(Form $form): Form
     {
         return $form

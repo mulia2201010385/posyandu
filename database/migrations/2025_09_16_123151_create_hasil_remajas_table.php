@@ -14,10 +14,15 @@ return new class extends Migration
         Schema::create('hasils', function (Blueprint $table) {
             $table->id();
             $table->foreignId('id_remaja')->constrained('remajas')->onDelete('cascade');
+            $table->string('banjar');
+            $table->string('nama');
+            $table->string('nik');
+            $table->string('tgl_lahir');
             $table->string('tgl_posyandu');
             $table->decimal('bb');
             $table->decimal('tb');
-            $table->decimal('ttd');
+            $table->integer('ttd1');
+            $table->integer('ttd2');
             $table->decimal('lila');
             $table->decimal('lp');
             $table->decimal('imt');

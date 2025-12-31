@@ -12,20 +12,26 @@ use App\Models\Surat;
 
 class JadwalOverview extends BaseWidget
 {
-    protected int | string | array $columnSpan = 'full';
+    protected static ?int $sort = 2;
+    // protected int | string | array $columnSpan = 'full';
     public function table(Table $table): Table
     {
         return $table
             ->query(
-                Surat::query()
+                auth()->user()->role == 1 ?
+                    Surat::query()->where('banjar', auth()->user()->banjar): Surat::query()
             )
             ->columns([
                 TextColumn::make('banjar'),
                 TextColumn::make('tgl'),
-                TextColumn::make('jam'),
+                TextColumn::make('waktu'),
                 TextColumn::make('petugas'),
+                TextColumn::make('keterangan'),
                 IconColumn::make('is_featured')
                 ->boolean(),
+
+
+
             ]);
     }
 }

@@ -25,12 +25,13 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->brandLogo(fn () => view('filament.brand'))
             // ->brandName('Posyandu Remaja')
-            // ->brandLogo(asset('logo.png'))
+            // ->brandLogo(asset('logodesa.png'))
             // ->brandLogoHeight('2rem')
             ->default()
             ->id('admin')
             ->path('admin')
             ->login()
+            ->registration()
             ->colors([
                 'primary' => Color::Amber,
             ])
@@ -43,6 +44,7 @@ class AdminPanelProvider extends PanelProvider
             ->widgets([
                 // Widgets\AccountWidget::class,
                 // Widgets\FilamentInfoWidget::class,
+                // \App\Filament\Widgets\InfoBmi::class,
             ])
             ->middleware([
                 EncryptCookies::class,

@@ -14,7 +14,7 @@ class ListLaporans extends ListRecords
     {
         return [
             Actions\CreateAction::make()
-            ->label('+ Tambah')
+            ->label('+ Tambah Dokumentasi')
         ];
     }
 }

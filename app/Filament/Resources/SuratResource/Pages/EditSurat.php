@@ -10,6 +10,13 @@ class EditSurat extends EditRecord
 {
     protected static string $resource = SuratResource::class;
 
+    protected function getRedirectUrl(): string
+    {
+        // Setelah Save, redirect ke halaman ListUser
+        return $this->getResource()::getUrl('index');
+    }
+
+
     protected function getHeaderActions(): array
     {
         return [
@@ -17,3 +24,4 @@ class EditSurat extends EditRecord
         ];
     }
 }
+

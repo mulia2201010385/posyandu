@@ -17,12 +17,12 @@ class Remaja extends Model
      * @var list<string>
      */
     protected $fillable = [
-            'no',
             'banjar',
             'nik',
             'nama',
             'tgl_lahir',
             'jenis_kelamin',
+            'status',
         ];
 
         public function hasils()

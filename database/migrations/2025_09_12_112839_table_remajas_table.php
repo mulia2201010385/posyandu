@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('remajas', function (Blueprint $table) {
             $table->id();
-            $table->string('no');
             $table->string('banjar');
             $table->string('nik');
             $table->string('nama');
             $table->string('tgl_lahir');
             $table->enum('jenis_kelamin', ['Laki-laki', 'Perempuan']);
+            $table->string('status');
             $table->timestamps();
         });
     }

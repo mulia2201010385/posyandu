@@ -17,11 +17,13 @@ class Surat extends Model
      * @var list<string>
      */
     protected $fillable = [
-    'nomor',
-    'nama_pihak2',
+    // 'nomor_surat',
+    // 'tahun_surat',
+    // 'kasi',
+    // 'nama_pihak2',
     'banjar',
     'tgl',
-    'jam',
+    'waktu',
     'petugas',
     'keterangan',
     ];

@@ -10,6 +10,7 @@ class CreateBanjar extends CreateRecord
 {
     protected static string $resource = BanjarResource::class;
         protected function getRedirectUrl(): string
+        
     {
         // Setelah Save, redirect ke halaman ListUser
         return $this->getResource()::getUrl('index');

@@ -17,6 +17,7 @@
                 <th>NIK</th>
                 <th>Nama</th>
                 <th>Tanggal Lahir</th>
+                <th>Tanggal Posyandu</th>
                 <th>JK</th>
                 <th>BB</th>
                 <th>TB</th>
@@ -35,10 +36,11 @@
                     <td>{{ $r->nik }}</td>
                     <td>{{ $r->nama }}</td>
                     <td>{{ $r->tgl_lahir }}</td>
+                    <td>{{ $hasil->tgl_posyandu }}</td>
                     <td>{{ $r->jenis_kelamin }}</td>
                     <td>{{ $hasil->bb }}</td>
                     <td>{{ $hasil->tb }}</td>
-                    <td>{{ $hasil->ttd }}</td>
+                    <td>{{ $hasil->ttd1 }}/{{ $hasil->ttd2 }}</td>
                     <td>{{ $hasil->lila }}</td>
                     <td>{{ $hasil->lp }}</td>
                     <td>{{ $hasil->imt }}</td>

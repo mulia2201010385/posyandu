@@ -8,7 +8,7 @@
     </style>
 </head>
 <body>
-    <h2>Data Dokumentasi</h2>
+    <h2>Dokumentasi</h2>
     <table>
         <thead>
             <tr>
@@ -20,20 +20,19 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($laporans as $r)
+            @foreach($records as $r)
                 <tr>
+                    
                     <td>{{ $r->banjar }}</td>
                     <td>{{ $r->keterangan }}</td>
                     <td>{{ $r->tgl }}</td>
                     <td>
-
-                     @if($r->image)
+                    @if($r->image)
                         <img style="height:300px; max-width:300px;" src="{{ public_path('storage/' . $r->image) }}" alt="Foto">
                     @else
                         -
                     @endif
-                        
-                    </td>
+                </td>
                 </tr>
             @endforeach
         </tbody>

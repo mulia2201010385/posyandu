@@ -27,6 +27,27 @@ class LaporanResource extends Resource
     protected static ?string $navigationLabel = 'Dokumentasi';
     protected static ?string $pluralLabel = 'Dokumentasi';
     protected static ?string $label = 'Laporan';
+    protected static ?int $navigationSort = 6;
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+
+        //jika yang login bukan role 1(kader), tampilkan semua
+        if (auth()-> check() && auth()->user()->role !== 1){
+            return $query;
+        }
+
+        // role 1, filter berdasarkan banjarnya si user
+        if (auth()->check() && auth()->user()->role == 1){
+            return $query->where('banjar', auth()->user()->banjar);
+            
+        }
+
+        //default kalo tidak login (harusnya ga terjadi di filament)
+        return $query->where('1=0');
+    }
+    
     public static function form(Form $form): Form
     {
         return $form
@@ -39,7 +60,7 @@ class LaporanResource extends Resource
                             ->distinct()
                             ->pluck('nama_banjar', 'nama_banjar')
                             ->toArray()
-                    )
+                        )
                     ->required(),
                 Forms\Components\TextInput::make('keterangan')
                     ->label('Keterangan')
@@ -101,39 +122,23 @@ class LaporanResource extends Resource
 
              ])
             ->headerActions([
-               
-                // Action::make('Export PDF')
-                //     ->label('Export PDF')
-                //     ->icon('heroicon-o-document')
-                //     ->action(function () {
-                //         $laporans = laporans();
-
-                //         $pdf = Pdf::loadView('exports.dokumentasi-pdf', [
-                //             'laporans' => $laporans,
-                //         ]);
-
-                //         return response()->streamDownload(
-                //             fn () => print($pdf->output()),
-                //             'hasil-posyandu.pdf'
-                //         );
-                //     }),
-
-                Action::make('Export PDF')
+                Action::make('exportPdf')
                     ->label('Export PDF')
-                    ->icon('heroicon-o-document')
-                    ->action(function () {
-                        $laporans = Laporan::all();
+                    ->icon('heroicon-o-document-arrow-down')
+                    ->action(function ($livewire) {
+                        // Ambil data dari query tabel (ikut filter & search aktif)
+                        $records = $livewire->getFilteredTableQuery()->get();
 
-                        $pdf = Pdf::loadView('exports.laporan', [
-                            'laporans' => $laporans,
-                        ]);
+                        // Render PDF dari view
+                        $pdf = Pdf::loadView('exports.laporan', ['records' => $records]);
 
-                        return response()->streamDownload(
-                            fn () => print($pdf->output()),
-                            'laporans.pdf'
-                        );
+                        // Download file
+                        return response()->streamDownload(function () use ($pdf) {
+                            echo $pdf->output();
+                        }, 'dokumentasi kegiatanu.pdf');
                     }),
             ]);
+
     }
 
     public static function getRelations(): array

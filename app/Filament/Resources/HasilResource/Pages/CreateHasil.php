@@ -9,4 +9,10 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateHasil extends CreateRecord
 {
     protected static string $resource = HasilResource::class;
+    protected function getRedirectUrl(): string
+        
+    {
+        // Setelah Save, redirect ke halaman ListUser
+        return $this->getResource()::getUrl('index');
+    }
 }

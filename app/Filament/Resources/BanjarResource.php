@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\BanjarResource\Pages;
 use App\Filament\Resources\BanjarResource\RelationManagers;
 use App\Models\Banjar;
+use App\Models\DataBanjar;
 use App\Models\Jabatan;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -13,23 +14,51 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Components\Select;
+
 
 class BanjarResource extends Resource
 {
+    // public static function canAccess(): bool
+    // {
+    //     return auth()->user()->role === 0;
+    // }
     protected static ?string $model = Banjar::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-    protected static ?string $navigationLabel = 'Kelola Banjar';
-    protected static ?string $pluralLabel = 'Kelola banjar';
-    protected static ?string $label = 'Banjar'; 
+    protected static ?string $navigationLabel = 'Kelola Kader';
+    protected static ?string $pluralLabel = 'Kelola Kader';
+    protected static ?string $label = 'Kader'; 
+    protected static ?int $navigationSort = 2;
+
+    
+     public static function getNavigationItems(): array
+    {
+        // selain role = 0, jangan tampilkan menu
+         if (auth()->user()->role !== 0) {
+            return [];
+        }
+
+        // Selain role 0, menu disembunyikan
+        return parent::getNavigationItems();
+    }
+
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('nama_banjar')
+                Forms\Components\Select::make('nama_banjar')
                 ->label('Nama Banjar')
-                    ->required()
-                    ->maxLength(255),
+                ->options(
+                    \App\Models\DataBanjar::query()
+                        ->select('nama_banjar')
+                        ->distinct()
+                        ->pluck('nama_banjar', 'nama_banjar')
+                        ->toArray()
+                    )
+                    ->required(),
                 Forms\Components\TextInput::make('nama_kader')
                 ->label('Nama Kader')
                     ->required()
@@ -73,7 +102,15 @@ class BanjarResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('nama_banjar')
+                    ->options(Banjar::all()->pluck('nama_banjar', 'nama_banjar')->toArray())
+                    ->searchable()
+                    ->preload(),
+
+                SelectFilter::make('jabatan')
+                    ->options(Banjar::all()->pluck('jabatan', 'jabatan')->toArray())
+                    ->searchable()
+                    ->preload(),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
